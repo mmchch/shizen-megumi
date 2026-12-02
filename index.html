@@ -1084,14 +1084,13 @@
 <!-- お知らせ -->
 <section id="info" style="padding:72px 8vw 56px;">
   <span class="section-label">Notice</span>
-  <h2 class="section-title">お知らせ</h2>
-  <div class="divider"></div>
+  <h2 class="section-title" style="margin-bottom:24px;">お知らせ</h2>
   <div id="hp-notice-area" style="margin-bottom:16px;">
     <p style="color:var(--text-light);font-size:0.85rem;">読み込み中...</p>
   </div>
   <div id="events">
   <p style="font-size:0.85rem;color:var(--text-light);margin:40px 0 24px;max-width:520px;line-height:2;">
-    会員以外の方もご参加いただけます。気が向いたら、ぜひ遊びに来てください。
+    イベントやダンスは会員以外の方もご参加いただけます。気が向いたら、ぜひ遊びに来てください。
   </p>
 
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:28px;max-width:800px;">
@@ -1349,45 +1348,27 @@ async function loadHpNotices() {
 
   if (!area) return;
   try {
-    // 「ダンス」カテゴリはイベントカード側に表示済みなので、お知らせ一覧からは除外
-    const noticesForBox = notices.filter(n => (n.category || '').trim() !== 'ダンス');
+    // すべてのカテゴリ（お知らせ・イベント・ダンス）をシートの順に1つのリストで表示
+    const noticesForBox = notices;
 
     if (noticesForBox.length === 0) {
       area.innerHTML = '<p style="color:var(--text-light);font-size:0.85rem;">現在お知らせはありません。</p>';
       return;
     }
 
-    // カテゴリ別にグループ化
-    const grouped = {};
+    let html = '<ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px;">';
     noticesForBox.forEach(n => {
-      const cat = n.category || 'お知らせ';
-      if (!grouped[cat]) grouped[cat] = [];
-      grouped[cat].push(n);
+      let inner = '';
+      if (n.imageUrl) {
+        inner += `<img src="${n.imageUrl}" alt="" style="width:100%;max-width:480px;border-radius:6px;display:block;margin-bottom:8px;">`;
+      }
+      inner += `<span style="color:var(--text);font-size:0.9rem;line-height:1.8;">${n.text}</span>`;
+      if (n.url && n.linkText) {
+        inner += `　<a href="${n.url}" target="_blank" style="color:var(--green);font-weight:600;font-size:0.85rem;text-decoration:none;border-bottom:1px solid var(--green);">${n.linkText}</a>`;
+      }
+      html += `<li style="padding:0;display:flex;gap:10px;align-items:flex-start;"><span style="flex-shrink:0;color:var(--green-deep);font-size:0.7rem;line-height:2.6;">&#9899;&#xFE0E;</span><div>${inner}</div></li>`;
     });
-
-    let html = '';
-    // カテゴリの表示順（お知らせ→イベント→その他）
-    const categoryOrder = ['お知らせ', 'イベント'];
-    const allCats = [...new Set([...categoryOrder, ...Object.keys(grouped)])].filter(c => grouped[c]);
-
-    allCats.forEach(cat => {
-      const items = grouped[cat];
-      html += `<div style="margin-bottom:28px;">`;
-      html += `<h3 style="font-family:var(--serif);font-size:1rem;font-weight:400;color:var(--green-deep);letter-spacing:0.1em;margin-bottom:12px;padding-bottom:6px;border-bottom:1px solid var(--border-mid);">${cat}</h3>`;
-      html += `<ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px;">`;
-      items.forEach(n => {
-        let inner = '';
-        if (n.imageUrl) {
-          inner += `<img src="${n.imageUrl}" alt="" style="width:100%;max-width:480px;border-radius:6px;display:block;margin-bottom:8px;">`;
-        }
-        inner += `<span style="color:var(--text);font-size:0.9rem;line-height:1.8;">${n.text}</span>`;
-        if (n.url && n.linkText) {
-          inner += `　<a href="${n.url}" target="_blank" style="color:var(--green);font-weight:600;font-size:0.85rem;text-decoration:none;border-bottom:1px solid var(--green);">${n.linkText}</a>`;
-        }
-        html += `<li style="padding:0;display:flex;gap:10px;align-items:flex-start;"><span style="flex-shrink:0;color:var(--green-deep);font-size:0.7rem;line-height:2.6;">&#9899;&#xFE0E;</span><div>${inner}</div></li>`;
-      });
-      html += `</ul></div>`;
-    });
+    html += '</ul>';
 
     area.innerHTML = html;
   } catch (e) {

@@ -817,6 +817,85 @@
     letter-spacing: 0.08em;
   }
 
+  /* ── CONCEPT ── */
+  #concept {
+    background: #fff;
+    text-align: center;
+    padding: 80px 8vw 72px;
+  }
+  .concept-inner { max-width: 640px; margin: 0 auto; }
+  #concept .nb { display: inline-block; }
+  .concept-intro {
+    font-size: 0.92rem;
+    color: var(--text-mid);
+    line-height: 2.1;
+    margin: 0 0 28px;
+  }
+  .concept-key {
+    font-family: 'Zen Antique Soft', serif;
+    font-size: clamp(1.3rem, 3.4vw, 1.8rem);
+    color: var(--green-deep);
+    line-height: 1.7;
+    margin: 0 0 28px;
+  }
+  .concept-steps {
+    font-family: var(--serif);
+    font-size: 1rem;
+    color: var(--text);
+    line-height: 2.1;
+    margin: 0 0 20px;
+  }
+  .concept-text {
+    font-size: 0.92rem;
+    color: var(--text-mid);
+    line-height: 2.1;
+    margin: 0 0 40px;
+  }
+  .concept-pillars-lead {
+    font-size: 0.88rem;
+    color: var(--text);
+    letter-spacing: 0.06em;
+    margin: 0 0 16px;
+  }
+  .concept-pillars {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin: 0 0 40px;
+  }
+  .concept-pillar {
+    background: var(--green-light);
+    border-radius: 14px;
+    padding: 16px 0 14px;
+    width: 120px;
+  }
+  .concept-pillar b {
+    display: block;
+    font-family: 'Zen Antique Soft', serif;
+    font-size: 1.35rem;
+    font-weight: normal;
+    color: var(--green-deep);
+  }
+  .concept-pillar small {
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    color: var(--green-mid);
+  }
+  .concept-note {
+    font-size: 0.85rem;
+    color: var(--text-light);
+    line-height: 2;
+    margin: 0;
+    padding-top: 28px;
+    border-top: 1px solid var(--border);
+  }
+  @media (max-width: 768px) {
+    #concept { padding: 64px 7vw 56px; }
+    .concept-text { text-align: left; }
+    .concept-pillar { width: 96px; padding: 12px 0 10px; }
+  }
+
   /* ── RESPONSIVE ── */
   @media (max-width: 768px) {
     nav { padding: 16px 24px; }
@@ -1026,6 +1105,24 @@
     <a href="eigo.html" class="btn-primary">英語教室</a>
     <a href="tt.html" class="btn-primary">ヨガ講師養成</a>
     <a href="studio.html" class="btn-primary">貸しスタジオ</a>
+  </div>
+</section>
+
+<!-- CONCEPT -->
+<section id="concept">
+  <div class="concept-inner">
+    <span class="section-label">Concept</span>
+    <p class="concept-intro">佐賀の自然に囲まれた金立にある<br><span class="nb">『自然のめぐみ・セルフケア</span><span class="nb">&nbsp;by 自然の英語工房』。</span></p>
+    <p class="concept-key">ここで大切にしているのは、<br>“自分を愛でる心”を育むこと。</p>
+    <p class="concept-steps">まずは自分を知り、<br>自分を愛で、<br>自分自身とつながること。</p>
+    <p class="concept-text">自分を大切にできるからこそ、周りの人や自然にも優しくなれる。そんな小さな変化が、やがて世界をよりよくしていくと私は考えています。</p>
+    <p class="concept-pillars-lead">自分を愛でることを、<br><span class="nb">身体を通じて、</span><span class="nb">言葉を通じて、</span><span class="nb">暮らしを通じて探求する場所。</span></p>
+    <div class="concept-pillars">
+      <div class="concept-pillar"><b>身体</b><small>BODY</small></div>
+      <div class="concept-pillar"><b>言葉</b><small>WORDS</small></div>
+      <div class="concept-pillar"><b>暮らし</b><small>LIFE</small></div>
+    </div>
+    <p class="concept-note">ヨガや身体のこと、言葉のこと、日々の暮らしの中で見つけた発見や気づき。そんな記事を通じて、この場所の空気や、私自身が大切にしていることを感じてもらえたら嬉しいです🌱</p>
   </div>
 </section>
 

@@ -869,7 +869,11 @@
     border-radius: 14px;
     padding: 16px 0 14px;
     width: 120px;
+    display: block;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.2s;
   }
+  .concept-pillar:hover { background: #DCEBC8; transform: translateY(-2px); }
   .concept-pillar b {
     display: block;
     font-family: 'Zen Antique Soft', serif;
@@ -1117,9 +1121,9 @@
     <p class="concept-steps">まずは自分を知り、<br>自分を愛で、<br>自分自身とつながること。</p>
     <p class="concept-pillars-lead">自分を大切にすることを、<br><span class="nb">身体を通じて、</span><span class="nb">言葉を通じて、</span><span class="nb">暮らしを通じて探求する場所です。</span></p>
     <div class="concept-pillars">
-      <div class="concept-pillar"><b>身体</b><small>BODY</small></div>
-      <div class="concept-pillar"><b>言葉</b><small>WORDS</small></div>
-      <div class="concept-pillar"><b>暮らし</b><small>LIFE</small></div>
+      <a class="concept-pillar" href="yoga.html"><b>身体</b><small>BODY</small></a>
+      <a class="concept-pillar" href="eigo.html"><b>言葉</b><small>WORDS</small></a>
+      <a class="concept-pillar" href="https://kurashi-museum.eigokb.workers.dev/" target="_blank" rel="noopener"><b>暮らし</b><small>LIFE</small></a>
     </div>
   </div>
 </section>

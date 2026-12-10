@@ -3,6 +3,19 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- ★ OGP ★ -->
+<meta name="description" content="体が硬くても、はじめてでも大丈夫。40代からのゆらぎ世代へ、心と体をゆるめる「生活に寄り添うヨガ」。佐賀市金立町の無垢の床のスタジオで。体験¥1,000。">
+<meta property="og:title" content="ヨガクラス｜自然のめぐみ・セルフケア">
+<meta property="og:description" content="体が硬くても、はじめてでも大丈夫。40代からのゆらぎ世代へ、心と体をゆるめる「生活に寄り添うヨガ」。佐賀市金立町の無垢の床のスタジオで。体験¥1,000。">
+<meta property="og:image" content="https://shizen-megumi.pages.dev/images/ogp.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://shizen-megumi.pages.dev/yoga">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="自然のめぐみ・セルフケア">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<!-- ★ /OGP ★ -->
 <title>ヨガクラス｜自然のめぐみ・セルフケア</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1483,6 +1496,42 @@
 <!-- ★ /予約バナー ★ -->
 
 <!-- FOOTER -->
+<!-- ★ シェアボタン ★ -->
+<style>
+.share-box{max-width:720px;margin:48px auto 40px;padding:0 20px;text-align:center;font-family:inherit}
+.share-box .share-label{font-size:0.78rem;letter-spacing:0.12em;color:#888780;margin:0 0 12px}
+.share-box .share-list{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.share-box .share-btn{display:inline-flex;align-items:center;gap:6px;padding:7px 16px;border:1px solid rgba(44,44,42,0.18);border-radius:40px;background:transparent;color:#5F5E5A;font:inherit;font-size:0.8rem;letter-spacing:0.04em;line-height:1.4;text-decoration:none;cursor:pointer;transition:border-color .2s,color .2s,background .2s}
+.share-box .share-btn:hover,.share-box .share-btn:focus-visible{border-color:#8B5E3C;color:#8B5E3C;background:rgba(139,94,60,0.05)}
+.share-box .share-native{display:none}
+.share-box.has-native .share-native{display:inline-flex}
+</style>
+<div class="share-box" data-url="https://shizen-megumi.pages.dev/yoga" data-title="ヨガクラス｜自然のめぐみ・セルフケア">
+  <p class="share-label">このページをシェア</p>
+  <div class="share-list">
+    <button type="button" class="share-btn share-native">シェア</button>
+    <a class="share-btn" href="https://social-plugins.line.me/lineit/share?url=https%3A%2F%2Fshizen-megumi.pages.dev%2Fyoga" target="_blank" rel="noopener">LINE</a>
+    <a class="share-btn" href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fshizen-megumi.pages.dev%2Fyoga&amp;text=%E3%83%A8%E3%82%AC%E3%82%AF%E3%83%A9%E3%82%B9%EF%BD%9C%E8%87%AA%E7%84%B6%E3%81%AE%E3%82%81%E3%81%90%E3%81%BF%E3%83%BB%E3%82%BB%E3%83%AB%E3%83%95%E3%82%B1%E3%82%A2" target="_blank" rel="noopener">X</a>
+    <a class="share-btn" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fshizen-megumi.pages.dev%2Fyoga" target="_blank" rel="noopener">Facebook</a>
+    <button type="button" class="share-btn share-copy">リンクをコピー</button>
+  </div>
+</div>
+<script>
+(function(){
+  var box=document.currentScript.previousElementSibling;
+  var url=box.getAttribute('data-url'), title=box.getAttribute('data-title');
+  var nat=box.querySelector('.share-native'), cp=box.querySelector('.share-copy');
+  if(navigator.share){box.classList.add('has-native');
+    nat.addEventListener('click',function(){navigator.share({title:title,url:url}).catch(function(){});});}
+  cp.addEventListener('click',function(){
+    function done(){var t=cp.textContent;cp.textContent='コピーしました';setTimeout(function(){cp.textContent=t;},2000);}
+    if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(url).then(done,fb);}else{fb();}
+    function fb(){var a=document.createElement('textarea');a.value=url;a.setAttribute('readonly','');a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{document.execCommand('copy');done();}catch(e){window.prompt('このURLをコピーしてください',url);}document.body.removeChild(a);}
+  });
+})();
+</script>
+<!-- ★ /シェアボタン ★ -->
+
 <footer>
   <div>
     <div class="footer-logo">自然のめぐみ・セルフケア<span style="font-size:0.75em;display:block;opacity:0.7;letter-spacing:0.08em;">by 自然の英語工房</span></div>

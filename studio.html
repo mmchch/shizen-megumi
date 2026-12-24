@@ -6,9 +6,9 @@
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <!-- ★ OGP ★ -->
-<meta name="description" content="無垢の床が気持ちいい約20畳の多目的スタジオ。ヨガ・ダンス・楽器・撮影・ワークショップに。駐車場10台無料、プロジェクター・電子ピアノあり。1時間¥1,200〜。">
+<meta name="description" content="無垢の床が気持ちいい約20畳の多目的スタジオ。ヨガ・ダンス・楽器・撮影・ワークショップに。駐車場最大14台無料、プロジェクター・電子ピアノあり。1時間¥1,200〜。">
 <meta property="og:title" content="貸しスタジオ｜佐賀市金立町｜自然のめぐみ・セルフケア">
-<meta property="og:description" content="無垢の床が気持ちいい約20畳の多目的スタジオ。ヨガ・ダンス・楽器・撮影・ワークショップに。駐車場10台無料、プロジェクター・電子ピアノあり。1時間¥1,200〜。">
+<meta property="og:description" content="無垢の床が気持ちいい約20畳の多目的スタジオ。ヨガ・ダンス・楽器・撮影・ワークショップに。駐車場最大14台無料、プロジェクター・電子ピアノあり。1時間¥1,200〜。">
 <meta property="og:image" content="https://shizen-megumi.pages.dev/images/ogp.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -322,6 +322,40 @@
     letter-spacing: 0.04em;
   }
 
+  /* ── 空き状況・ご予約 ── */
+  #booking, #rules, #access, #contact { scroll-margin-top: 64px; }
+  #rules-parking { scroll-margin-top: 90px; }
+  .booking-text { text-align: center; font-size: 0.95rem; line-height: 2.1; color: var(--text-mid); }
+  .booking-text a, .booking-note a { color: var(--green); }
+  .booking-note { text-align: center; font-size: 0.82rem; line-height: 1.9; color: var(--text-mid); margin-top: 16px; }
+  .calendar-slot { max-width: 800px; margin: 28px auto 0; }
+  .calendar-slot iframe { display: block; width: 100%; height: 600px; border: 1px solid var(--border) !important; border-radius: 4px; }
+  .reserve-btn {
+    display: block;
+    width: fit-content;
+    margin: 32px auto 0;
+    padding: 16px 40px;
+    background: var(--green);
+    color: #fff;
+    border-radius: 4px;
+    text-decoration: none;
+    font-size: 0.95rem;
+    letter-spacing: 0.08em;
+    transition: background 0.3s;
+  }
+  .reserve-btn:hover { background: var(--green-deep); }
+  /* カレンダーと予約フォームURLが入るまでは、空の枠やボタンを見せない */
+  .calendar-slot:not(:has(iframe)), .reserve-btn[href=""] { display: none; }
+  .booking:not(:has(iframe)) .booking-guide, .booking:has(.reserve-btn[href=""]) .booking-guide { display: none; }
+  .booking:has(iframe):not(:has(.reserve-btn[href=""])) .booking-soon { display: none; }
+
+  /* ── 利用規約・アクセスの箇条書き ── */
+  .rules-list, .rules-sub { list-style: none; padding: 0; }
+  .rules-list li { position: relative; padding-left: 1.2em; line-height: 1.8; margin-bottom: 6px; }
+  .rules-list > li::before { content: '・'; position: absolute; left: 0; }
+  .rules-sub { margin-top: 6px; font-size: 0.9rem; }
+  .rules-sub li::before { content: '－'; position: absolute; left: 0; }
+
   /* ── お問い合わせ ── */
   .contact-methods {
     display: flex;
@@ -335,7 +369,7 @@
     align-items: center;
     gap: 12px;
     padding: 16px 24px;
-    background: var(--sand);
+    background: #fff;
     border: 1px solid var(--border);
     border-radius: 4px;
     text-decoration: none;
@@ -372,6 +406,7 @@
     section { padding: 72px 6vw; }
     .studio-hero { padding: 88px 6vw 48px; }
     .pricing-box { padding: 28px 24px; }
+    .calendar-slot iframe { height: 480px; }
   }
 
   /* ハンバーガーメニュー：目立つ緑のボタン（全ページ共通） */
@@ -452,7 +487,7 @@
   <div class="divider"></div>
   <div class="feature-grid">
     <div class="feature-item">断熱材入りで一定の防音効果あり</div>
-    <div class="feature-item">駐車場10台（無料）</div>
+    <div class="feature-item">駐車場 最大14台（無料）<span class="sub">（詰めて停めた場合）</span></div>
     <div class="feature-item">電子ピアノ・スピーカー</div>
     <div class="feature-item">鍵付きロッカー10個</div>
     <div class="feature-item">折りたたみ椅子5脚</div>
@@ -484,7 +519,7 @@
     </div>
     <p class="price-note">
       税込・冷暖房光熱費込み<br>
-      無料駐車場10台込み<br>
+      無料駐車場込み（最大14台）<br>
       最低利用時間 2時間〜<br>
       ヨガ備品オプション ¥500〜 ／ ギャラリー・展示は要相談
     </p>
@@ -512,48 +547,158 @@
   </div>
 </section>
 
+<!-- 空き状況・ご予約 -->
+<section id="booking" class="booking">
+  <span class="section-label">Reservation</span>
+  <h2 class="section-title">空き状況・ご予約</h2>
+  <div class="divider"></div>
+
+  <p class="booking-text booking-guide">空いている日時をご確認のうえ、<br>予約フォームからお申し込みください。</p>
+
+  <div class="calendar-slot">
+<!-- ▼▼▼ ここにGoogleカレンダーの埋め込みコード（<iframe …></iframe>）を貼る ▼▼▼ -->
+
+<!-- ▲▲▲ ここまで ▲▲▲ -->
+  </div>
+
+  <!-- ▼▼▼ 予約フォームのURLを、下の href="" の「" "」の間に入れる（入れるまでボタンは表示されません） ▼▼▼ -->
+  <a class="reserve-btn" href="" target="_blank" rel="noopener">予約フォームから申し込む</a>
+  <!-- ▲▲▲ ここまで ▲▲▲ -->
+
+  <!-- カレンダーとURLの両方が入ると、この案内は自動で消えます -->
+  <p class="booking-text booking-soon">空き状況の確認とご予約は、<br><a href="#contact">お問い合わせフォームまたはLINE</a>から<br>ご連絡ください。</p>
+
+  <p class="booking-note">お申し込み前に<a href="#rules">利用規約</a>をご確認ください。</p>
+</section>
+
 <!-- 利用規約 -->
-<section>
+<section id="rules" style="background:var(--sand);">
   <span class="section-label">Rules</span>
   <h2 class="section-title">ご利用規約</h2>
   <div class="divider"></div>
   <div style="max-width:680px;margin:0 auto;font-size:0.95rem;line-height:2.1;color:var(--text-mid);">
 
-    <h3 style="font-family:var(--serif);color:var(--text);font-size:1.05rem;margin:2rem 0 0.5rem;border-left:3px solid var(--green);padding-left:0.75rem;">基本ルール</h3>
-    <ul style="list-style:none;padding:0;">
-      <li>・ 予約時間内に準備・片付けを含め退室してください</li>
-      <li>・ 飲食不可（水分補給のための飲み物のみ可）</li>
-      <li>・ 外履きでの入室禁止（裸足・靴下・室内シューズ可）</li>
-      <li>・ 禁煙</li>
-      <li>・ 予約時間開始前にスタッフが鍵をお渡しします。終了後は速やかにご返却ください</li>
+    <h3 style="font-family:var(--serif);color:var(--text);font-size:1.05rem;margin:2rem 0 0.5rem;border-left:3px solid var(--green);padding-left:0.75rem;">利用時間</h3>
+    <ul class="rules-list">
+      <li>ご利用時間には、準備・リハーサル・片付けの時間も含みます</li>
+      <li>予約時間を超えた場合は、1時間単位で追加料金をいただきます<br>（次の予約がある場合は延長できません）</li>
+    </ul>
+
+    <h3 style="font-family:var(--serif);color:var(--text);font-size:1.05rem;margin:2rem 0 0.5rem;border-left:3px solid var(--green);padding-left:0.75rem;">入退室・鍵の受け渡し</h3>
+    <ul class="rules-list">
+      <li>鍵の受け渡しは、オーナーが在宅中に直接行います<br>到着時にお声がけください</li>
+      <li>外履きでの入室はできません（裸足・靴下・室内シューズ可）</li>
+      <li>退室時は、オーナーと一緒にスタジオの状態（備品・床・ゴミなど）を確認してから、鍵をお返しください</li>
+      <li>破損や汚れがあった場合は、その場でお知らせください</li>
+    </ul>
+
+    <h3 style="font-family:var(--serif);color:var(--text);font-size:1.05rem;margin:2rem 0 0.5rem;border-left:3px solid var(--green);padding-left:0.75rem;">飲食・ゴミ・音量</h3>
+    <ul class="rules-list">
+      <li>飲食は、軽食・飲み物まで可能です（お酒は要相談）</li>
+      <li>ゴミや段ボールなどは、すべてお持ち帰りください</li>
+      <li>21時以降は、大きな音をお控えください</li>
     </ul>
 
     <h3 style="font-family:var(--serif);color:var(--text);font-size:1.05rem;margin:2rem 0 0.5rem;border-left:3px solid var(--green);padding-left:0.75rem;">衛生・清掃</h3>
-    <ul style="list-style:none;padding:0;">
-      <li>・ 退室前にロボット掃除機をかけてください</li>
-      <li>・ マッサージベッド使用時はシーツ・タオル・敷物を必ずご持参ください（ベッド下への敷物も必須）</li>
-      <li>・ アロマオイル・クリーム等を使用した場合は、備え付けのクイックルワイパー（ウェット）で床・ベッド周辺を清掃後、ロボット掃除機をかけてください</li>
-      <li>・ 汚損・破損が生じた場合は実費請求させていただきます</li>
+    <ul class="rules-list">
+      <li>退室前にロボット掃除機をかけてください</li>
+      <li>マッサージベッド使用時はシーツ・タオル・敷物を必ずご持参ください（ベッド下への敷物も必須）</li>
+      <li>アロマオイル・クリーム等を使用した場合は、備え付けのクイックルワイパー（ウェット）で床・ベッド周辺を清掃後、ロボット掃除機をかけてください</li>
+    </ul>
+
+    <h3 id="rules-parking" style="font-family:var(--serif);color:var(--text);font-size:1.05rem;margin:2rem 0 0.5rem;border-left:3px solid var(--green);padding-left:0.75rem;">駐車場</h3>
+    <ul class="rules-list">
+      <li>駐車場は無料です。詰めて停めれば最大14台まで停められます</li>
+      <li>詰めて停めるため、早く帰る方は手前に停めるよう、主催者が誘導してください</li>
+      <li>14台を超えそうな場合は、主催者が参加者に、乗り合わせや公共交通の利用をご案内ください</li>
+      <li>近隣の住宅前や路上への駐車は禁止です</li>
+    </ul>
+
+    <h3 style="font-family:var(--serif);color:var(--text);font-size:1.05rem;margin:2rem 0 0.5rem;border-left:3px solid var(--green);padding-left:0.75rem;">物販</h3>
+    <ul class="rules-list">
+      <li>物販は、通常のスタジオ料金のままで可能です（販売手数料はいただきません）</li>
+      <li>物販がある場合は、何を販売するかをご予約時に申告してください</li>
+      <li>食品を販売する場合は、保健所の許可など必要な手続きを主催者が行ってください</li>
+      <li>販売用の机などが必要な場合は、事前にご相談ください</li>
+      <li>複数の出店者が集まるマルシェ形式のイベントは、別途ご相談ください</li>
+    </ul>
+
+    <h3 style="font-family:var(--serif);color:var(--text);font-size:1.05rem;margin:2rem 0 0.5rem;border-left:3px solid var(--green);padding-left:0.75rem;">火気の使用</h3>
+    <ul class="rules-list">
+      <li>火気の使用は事前申告制です<br>キャンドルはLEDキャンドルを推奨します</li>
+      <li>本物のキャンドルを使用する場合は、以下をお守りください
+        <ul class="rules-sub">
+          <li>必ずガラスの器や耐熱の受け皿に入れる</li>
+          <li>カーテン・植物・布・紙の飾りから離して置く</li>
+          <li>人の通り道や足元、ヨガマットの近くには置かない</li>
+          <li>主催者側で火の番を一人決め、火がついている間は必ず誰かが近くにいる</li>
+          <li>消火器と水の入ったバケツの場所を、事前に確認しておく</li>
+          <li>終了後は火が消えたことを確認してから退室し、ロウが垂れた場合は掃除する</li>
+        </ul>
+      </li>
+    </ul>
+
+    <h3 style="font-family:var(--serif);color:var(--text);font-size:1.05rem;margin:2rem 0 0.5rem;border-left:3px solid var(--green);padding-left:0.75rem;">お子さま連れについて</h3>
+    <ul class="rules-list">
+      <li>お子さま連れの場合は、保護者・主催者が責任を持って見守ってください</li>
+    </ul>
+
+    <h3 style="font-family:var(--serif);color:var(--text);font-size:1.05rem;margin:2rem 0 0.5rem;border-left:3px solid var(--green);padding-left:0.75rem;">禁止事項</h3>
+    <ul class="rules-list">
+      <li>喫煙（電子タバコを含む）</li>
+      <li>ペットの同伴（ご希望の場合は要相談）</li>
+      <li>宗教・政治の勧誘、ネットワークビジネス、その他公序良俗に反する利用</li>
     </ul>
 
     <h3 style="font-family:var(--serif);color:var(--text);font-size:1.05rem;margin:2rem 0 0.5rem;border-left:3px solid var(--green);padding-left:0.75rem;">キャンセルポリシー</h3>
-    <ul style="list-style:none;padding:0;">
-      <li>・ 48時間前まで：全額返金</li>
-      <li>・ 48時間以内：返金不可</li>
+    <ul class="rules-list">
+      <li>利用日の7日前まで：無料（全額返金）</li>
+      <li>3日前まで：利用料金の50%</li>
+      <li>前日・当日：利用料金の100%</li>
+      <li>悪天候・災害・停電・設備の故障など、オーナー側の事情でご利用いただけない場合は、全額返金します</li>
     </ul>
 
-    <h3 style="font-family:var(--serif);color:var(--text);font-size:1.05rem;margin:2rem 0 0.5rem;border-left:3px solid var(--green);padding-left:0.75rem;">免責事項</h3>
-    <ul style="list-style:none;padding:0;">
-      <li>・ 施術内容・資格・法令遵守はご利用者の責任において行ってください</li>
-      <li>・ ご利用中の事故・怪我について当スタジオは責任を負いません</li>
-      <li>・ 盗難・紛失について当スタジオは責任を負いません</li>
+    <h3 style="font-family:var(--serif);color:var(--text);font-size:1.05rem;margin:2rem 0 0.5rem;border-left:3px solid var(--green);padding-left:0.75rem;">損害賠償・免責事項</h3>
+    <ul class="rules-list">
+      <li>設備・備品・建物を破損・汚損した場合は、修理費・クリーニング費などの実費をご負担いただきます</li>
+      <li>ご利用中のけがや事故について、オーナーの過失による場合を除き、責任を負いません<br>運動・ダンス等の際は、各自・主催者で安全に配慮してください</li>
+      <li>持ち込んだ機材や私物の盗難・紛失・破損について、責任を負いません</li>
+      <li>施術内容・資格・法令遵守は、ご利用者の責任において行ってください</li>
+    </ul>
+
+    <h3 style="font-family:var(--serif);color:var(--text);font-size:1.05rem;margin:2rem 0 0.5rem;border-left:3px solid var(--green);padding-left:0.75rem;">ご利用をお断りする場合</h3>
+    <ul class="rules-list">
+      <li>利用目的が申告内容と異なる場合や、本規約に反する場合は、途中でもご利用を中止していただくことがあります<br>その場合、料金は返金いたしません</li>
+    </ul>
+
+  </div>
+</section>
+
+<!-- アクセス -->
+<section id="access">
+  <span class="section-label">Access</span>
+  <h2 class="section-title">アクセス</h2>
+  <div class="divider"></div>
+  <div style="max-width:680px;margin:0 auto;font-size:0.95rem;line-height:2.1;color:var(--text-mid);">
+
+    <h3 style="font-family:var(--serif);color:var(--text);font-size:1.05rem;margin:2rem 0 0.5rem;border-left:3px solid var(--green);padding-left:0.75rem;">公共交通でお越しの方</h3>
+    <ul class="rules-list">
+      <li>市営バス「若宮原」バス停から徒歩5分</li>
+      <li>高速バス「高速金立」バス停から徒歩8分<br>（福岡天神・福岡空港方面から約1時間）</li>
+    </ul>
+    <p style="margin-top:10px;font-size:0.82rem;line-height:1.9;">※市営バスは本数が少ない時間帯があります。<br>開始・終了時刻に合う便を、事前にご確認ください。</p>
+
+    <h3 style="font-family:var(--serif);color:var(--text);font-size:1.05rem;margin:2rem 0 0.5rem;border-left:3px solid var(--green);padding-left:0.75rem;">お車でお越しの方</h3>
+    <ul class="rules-list">
+      <li>無料駐車場があります（詰めて停めて最大14台）</li>
+      <li>停め方は、<a href="#rules-parking" style="color:var(--green);">利用規約の「駐車場」</a>をご確認ください</li>
     </ul>
 
   </div>
 </section>
 
 <!-- CONTACT -->
-<section id="contact">
+<section id="contact" style="background:var(--sand);">
   <span class="section-label">Contact</span>
   <h2 class="section-title">お問い合わせ</h2>
   <div class="divider"></div>

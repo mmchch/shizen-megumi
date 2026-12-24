@@ -365,10 +365,9 @@
     transition: background 0.3s;
   }
   .reserve-btn:hover { background: var(--green-deep); }
-  /* カレンダーと予約フォームURLが入るまでは、空の枠やボタンを見せない */
-  .calendar-slot:not(:has(iframe)), .reserve-btn[href=""] { display: none; }
-  .booking:not(:has(iframe)) .booking-guide, .booking:has(.reserve-btn[href=""]) .booking-guide { display: none; }
-  .booking:has(iframe):not(:has(.reserve-btn[href=""])) .booking-soon { display: none; }
+  /* カレンダーが入るまでは、空の枠を見せない */
+  .calendar-slot:not(:has(iframe)), .booking:not(:has(iframe)) .booking-guide { display: none; }
+  .booking:has(iframe) .booking-soon { display: none; }
 
   /* ── 利用規約・アクセスの箇条書き ── */
   .rules-list, .rules-sub { list-style: none; padding: 0; }
@@ -589,6 +588,8 @@
   <div class="divider"></div>
 
   <p class="booking-text booking-guide">空いている日時をご確認のうえ、<br>予約フォームからお申し込みください。</p>
+  <!-- カレンダーが入ると、下の案内は自動で消えて、上の案内に切り替わります -->
+  <p class="booking-text booking-soon">ご予約は、下の予約フォームからどうぞ。<br>空き状況は、<br><a href="#contact">お問い合わせフォームまたはLINE</a>で<br>お尋ねください。</p>
 
   <div class="calendar-slot">
 <!-- ▼▼▼ ここにGoogleカレンダーの埋め込みコード（<iframe …></iframe>）を貼る ▼▼▼ -->
@@ -596,12 +597,7 @@
 <!-- ▲▲▲ ここまで ▲▲▲ -->
   </div>
 
-  <!-- ▼▼▼ 予約フォームのURLを、下の href="" の「" "」の間に入れる（入れるまでボタンは表示されません） ▼▼▼ -->
-  <a class="reserve-btn" href="" target="_blank" rel="noopener">予約フォームから申し込む</a>
-  <!-- ▲▲▲ ここまで ▲▲▲ -->
-
-  <!-- カレンダーとURLの両方が入ると、この案内は自動で消えます -->
-  <p class="booking-text booking-soon">空き状況の確認とご予約は、<br><a href="#contact">お問い合わせフォームまたはLINE</a>から<br>ご連絡ください。</p>
+  <a class="reserve-btn" href="https://forms.gle/XpdNaLMSvzpN4ZPu7" target="_blank" rel="noopener">予約フォームから申し込む</a>
 
   <p class="booking-note">お申し込み前に<a href="#rules">利用規約</a>をご確認ください。</p>
 </section>

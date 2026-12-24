@@ -339,7 +339,7 @@
 
   /* ── 空き状況・ご予約 ── */
   #booking, #rules, #access, #contact { scroll-margin-top: 64px; }
-  #rules-parking { scroll-margin-top: 90px; }
+  #rules-parking, #access-bus { scroll-margin-top: 90px; }
   .booking-text { text-align: center; font-size: 0.95rem; line-height: 2.1; color: var(--text-mid); }
   .booking-text a, .booking-note a { color: var(--green); }
   .booking-note { text-align: center; font-size: 0.82rem; line-height: 1.9; color: var(--text-mid); margin-top: 16px; }
@@ -633,7 +633,7 @@
     <ul class="rules-list">
       <li>駐車場は無料です。詰めて停めれば最大14台まで停められます</li>
       <li>詰めて停めるため、早く帰る方は手前に停めるよう、主催者が誘導してください</li>
-      <li>14台を超えそうな場合は、主催者が参加者に、乗り合わせや公共交通の利用をご案内ください</li>
+      <li>14台を超えそうな場合は、主催者が参加者に、乗り合わせや<a href="#access-bus" style="color:var(--green);">公共交通の利用</a>をご案内ください</li>
       <li>近隣の住宅前や路上への駐車は禁止です</li>
     </ul>
 
@@ -704,7 +704,7 @@
   <div class="divider"></div>
   <div style="max-width:680px;margin:0 auto;font-size:0.95rem;line-height:2.1;color:var(--text-mid);">
 
-    <h3 style="font-family:var(--serif);color:var(--text);font-size:1.05rem;margin:2rem 0 0.5rem;border-left:3px solid var(--green);padding-left:0.75rem;">公共交通でお越しの方</h3>
+    <h3 id="access-bus" style="font-family:var(--serif);color:var(--text);font-size:1.05rem;margin:2rem 0 0.5rem;border-left:3px solid var(--green);padding-left:0.75rem;">公共交通でお越しの方</h3>
     <ul class="rules-list">
       <li>市営バス「若宮原」バス停から徒歩5分</li>
       <li>高速バス「高速金立」バス停から徒歩8分<br>（福岡天神・福岡空港方面から約1時間）</li>

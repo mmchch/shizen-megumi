@@ -376,6 +376,19 @@
   .bc-nav a { color: #5A7A5E; text-decoration: none; }
   .bc-nav a:hover { text-decoration: underline; }
 </style>
+<!-- ★ はじめての方へ ★ -->
+<style>
+  .first-visit { background: #fff; border: 1px solid #E8DDD0; border-radius: 12px; padding: 2rem 1.75rem; margin-bottom: 3.5rem; }
+  .first-visit h2 { font-size: clamp(19px, 3.4vw, 23px); font-weight: 500; line-height: 1.6; margin-bottom: 1rem; }
+  .first-visit p { font-size: 15px; line-height: 2.1; margin-bottom: 1.25rem; }
+  .first-visit p span { display: inline-block; }
+  .first-visit .fv-video { display: block; width: 100%; aspect-ratio: 4 / 3; border: 0; border-radius: 8px; background: #f2f0ec; margin-bottom: 1.5rem; }
+  .first-visit .fv-reserve { text-align: center; margin-bottom: 0; }
+  .first-visit .fv-reserve a { display: inline-block; padding: 0.6rem 1.6rem; border-radius: 40px; background: #4a7c5f; color: #fff; text-decoration: none; line-height: 1.8; }
+  .first-visit .fv-reserve a:hover, .first-visit .fv-reserve a:focus-visible { background: #3b6550; }
+  .first-visit .fv-reserve small { display: block; margin-top: 0.4rem; font-size: 13px; color: var(--color-text-muted); }
+  @media (max-width: 480px) { .first-visit { padding: 1.5rem 1.25rem; margin-bottom: 2.5rem; } }
+</style>
 </head>
 <body>
 
@@ -406,6 +419,28 @@
 
   <main>
     <p class="bc-nav" style="margin-bottom:2rem;"><a href="index.html">ホーム</a> › <a href="yoga.html">ヨガクラス</a> › ヨガクラスについて</p>
+
+    <!-- ★ はじめての方へ ★ -->
+    <div class="section first-visit">
+      <h2>はじめての方へ</h2>
+      <p>
+        <span>「ヨガって体が柔らかい人が</span><span>やるものでしょ？」</span><br>
+        「わたし、運動苦手だからムリかも…」<br>
+        そんな声をよく聞きます。<br>
+        でも、むしろ逆なんです。
+      </p>
+      <p>
+        気持ちよくラクな範囲で。<br>
+        <span>他の人と比べず、</span><span>自分の体と対話する時間に。</span>
+      </p>
+      <p><span>初めてヨガをする前に</span><span>知っておきたいことを、</span><br>動画にまとめました。</p>
+      <iframe class="fv-video" src="https://www.youtube-nocookie.com/embed/VTk5kVMLY-Y?rel=0" title="動画：初めてヨガする前に知っておきたいこと" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      <p class="fv-reserve">
+        <a href="https://forms.gle/THQRLdnqoWtncXidA" target="_blank" rel="noopener">ヨガクラスの体験予約はこちら</a>
+        <small>体験料金 ¥1,000（税込）</small>
+      </p>
+    </div>
+    <!-- ★ /はじめての方へ ★ -->
 
     <div class="section">
       <p class="label">めぐみのヨガクラスについて</p>
